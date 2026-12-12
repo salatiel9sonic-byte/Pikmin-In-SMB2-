@@ -1,0 +1,28 @@
+name: Gerar APK Pikmin SMB2
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar arquivos do repositorio
+        uses: actions/checkout@v4
+
+      - name: Compilar APK do Love2D
+        uses: love-actions/love-actions-android@v2
+        with:
+          app-name: "Pikmin in SMB2"
+          bundle-id: "com.fangame.pikminsmb2"
+          love-package: "./Pikmin In SMB2.love"
+          product-name: "pikmin-in-smb2"
+          orientation: "landscape"
+          output-folder: "./dist"
+
+      - name: Disponibilizar APK para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pikmin-SMB2-APK
+          path: ./dist/*.apk
+          
